@@ -1,15 +1,10 @@
 name: Nightly
 
-on:
-  schedule:
-    - cron: "0 0 * * *"
-  push:
-    branches: [ master ]
-  workflow_dispatch:
+on: push
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write
@@ -39,7 +34,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ./nvim-treesitter/parser/
-          key: parsers-${{ join(matrix.*, '-') }}-${{ hashFiles(
+          key: parsers-${{ join(matrix.*, '-') }}-${{ hashFiles( 
             './deps/nvim-treesitter/lua/nvim-treesitter/parsers.lua') }}
 
       - name: Install parsers

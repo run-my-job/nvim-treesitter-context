@@ -1,8 +1,4 @@
-on:
-  push:
-    branches:
-      - master
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: write
@@ -12,6 +8,6 @@ name: release-please
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v4
